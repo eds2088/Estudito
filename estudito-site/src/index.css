@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Estudito design tokens (HSL — shadcn pattern Lovable understands) */
+    --background: 210 40% 99%;
+    --foreground: 215 25% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 18%;
+
+    /* Brand: deep confident blue (#1E5F8C) */
+    --primary: 205 67% 33%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 30% 96%;
+    --secondary-foreground: 215 25% 22%;
+
+    --muted: 210 30% 96%;
+    --muted-foreground: 215 14% 45%;
+
+    /* Accent: warm Ju orange (#F5A623) */
+    --accent: 36 91% 55%;
+    --accent-foreground: 25 70% 15%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 22% 90%;
+    --input: 214 22% 90%;
+    --ring: 205 67% 33%;
+
+    --radius: 0.85rem;
+
+    /* Estudito-specific tokens */
+    --ju: 36 91% 55%;
+    --ju-soft: 36 91% 92%;
+    --success: 142 65% 42%;
+    --warning: 38 92% 50%;
+  }
+
+  .dark {
+    --background: 215 30% 10%;
+    --foreground: 210 40% 98%;
+    --card: 215 28% 14%;
+    --card-foreground: 210 40% 98%;
+    --popover: 215 28% 14%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 205 67% 60%;
+    --primary-foreground: 215 30% 10%;
+    --secondary: 215 25% 18%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 215 25% 18%;
+    --muted-foreground: 215 16% 65%;
+    --accent: 36 91% 60%;
+    --accent-foreground: 25 70% 15%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 25% 22%;
+    --input: 215 25% 22%;
+    --ring: 205 67% 60%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html, body, #root { @apply h-full; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: "Quicksand", "Inter", system-ui, sans-serif; }
+}
+
+/* Soft sky gradient background used on auth/landing */
+.bg-estudito-sky {
+  background:
+    radial-gradient(ellipse at top left, hsl(var(--ju-soft)) 0%, transparent 55%),
+    radial-gradient(ellipse at bottom right, hsl(205 67% 95%) 0%, transparent 55%),
+    hsl(var(--background));
+}
+
+/* Decorative dotted pattern */
+.bg-dots {
+  background-image: radial-gradient(hsl(var(--border)) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
